@@ -1,0 +1,15 @@
+[Unit]
+Description=Dahua VTO door video injector (multicast -> SIP client)
+After=network-online.target asterisk.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/doorrelay/door_video_relay.py
+Restart=on-failure
+RestartSec=3
+# raw-socket sniffing needs these caps (or run as root):
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+
+[Install]
+WantedBy=multi-user.target
